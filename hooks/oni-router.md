@@ -33,6 +33,10 @@ can launch new threads, ask "Launch slice N in a new
 thread?" and on yes open it yourself with the resume prompt; only autonomous mode
 the user chose this session launches without asking. Stay the orchestrator: read each finished thread and act
 on it. Print the prompt for the user only when you cannot launch it.
+In Orca, start each slice as a supervised worker in its own child worktree:
+`orca orchestration worker-start --worktree new-child --keep-open`. Never use a
+`worktree create` handoff (no report comes back) or `--worktree current` (the
+slice needs its own branch).
 
 Never end a turn on "waiting" unless something will wake you: a background
 command, a Monitor until-loop, or a thread wait. A foreground `sleep` is not a
